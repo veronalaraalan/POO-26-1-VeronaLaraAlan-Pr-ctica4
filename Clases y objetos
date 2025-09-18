@@ -1,0 +1,162 @@
+public class POOP4 {
+
+    public static void main(String[] args) {
+
+        Punto punto1 = new Punto();
+        punto1.x = 4;
+        punto1.y = 3;
+        punto1.imprimirPunto();
+        Punto punto2 = new Punto(10, 41);
+        punto2.imprimirPunto();
+
+        Perro perro1 = new Perro();
+        perro1.color = "Azul";
+        perro1.edad = 22;
+        perro1.nombre = "Juan";
+        perro1.perroComer();
+        perro1.perroLadrar();
+        Perro perro2 = new Perro("Amarillo", 10, "Pedrro");
+        perro2.perroCorrer(); 
+        
+        Carro carro1 = new Carro();
+        carro1.anio = 2020;
+        carro1.marca = "HONDA";
+        carro1.color = "AZUL";
+        carro1.avanzar();
+        carro1.frenar();
+        Carro carro2 = new Carro(2002, "Tinon", "Negro");
+        carro2.retroceder(); 
+        
+        TrianguloRectangulo trian1 = new TrianguloRectangulo();
+        trian1.ladoA = 20;
+        trian1.ladoB = 19;
+        trian1.ladoC = 12;
+        trian1.perimetro = 22;
+        trian1.area = 10;
+        trian1.imprimirTriangulo();
+        TrianguloRectangulo trian2 = new TrianguloRectangulo(2, 4, 1, 10, 12);
+        trian2.imprimirTriangulo();  // <- corregido
+        
+        Alumno alum1 = new Alumno();
+        alum1.edad = 22;
+        alum1.materiasInscritas = 4;
+        alum1.carrera = "POO";
+        alum1.comer();
+        alum1.tomarClase();
+        Alumno alum2 = new Alumno(19, 6, "EDA I");
+        alum2.estudiar(); 
+        
+        Profesor profesor1 = new Profesor();
+        profesor1.edad = 29;
+        profesor1.nombre = "Carlos";
+        profesor1.materiaImpartida = "Fisica";
+        profesor1.hablar();
+        profesor1.comunicar();
+        Profesor profesor2 = new Profesor(40, "Toñito", "Mates");
+        profesor2.calificar();
+    }
+}
+
+// ---- Clases unidas en el mismo archivo (sin 'public') ----
+
+class Profesor {
+    int edad; 
+    String nombre; 
+    String materiaImpartida;
+    
+    public Profesor() {}
+    public Profesor(int edad, String nombre, String materiaImpartida){
+        this.edad = edad;
+        this.materiaImpartida = materiaImpartida;
+        this.nombre = nombre;
+    }
+    public void hablar(){ System.out.println("Pasando lista..."); }
+    public void comunicar(){ System.out.println("Dictando clase..."); }
+    public void calificar(){ System.out.println("Calificando..."); }
+}
+
+class Alumno {
+    int edad; 
+    int materiasInscritas; 
+    String carrera;
+    
+    public Alumno() {}
+    public Alumno(int edad, int materiasInscritas, String carrera){
+        this.edad = edad;
+        this.materiasInscritas = materiasInscritas;
+        this.carrera = carrera;
+    }
+    public void comer(){ System.out.println("Comiendo ñomñom..."); }
+    public void tomarClase(){ System.out.println("Tomando apuntes..."); }
+    public void estudiar(){ System.out.println("Estudiando..."); }
+}
+
+class TrianguloRectangulo {
+    float ladoA;
+    float ladoB;
+    float ladoC; 
+    float area;
+    float perimetro; 
+    
+    public TrianguloRectangulo() {}
+    public TrianguloRectangulo(float ladoA, float ladoB, float ladoC, float area, float perimetro){
+        this.ladoA = ladoA;
+        this.ladoB = ladoB;
+        this.ladoC = ladoC;
+        this.area = area;
+        this.perimetro = perimetro;
+    }
+    public void imprimirTriangulo(){
+        System.out.println("Lado A: " + ladoA);
+        System.out.println("Lado B: " + ladoB);
+        System.out.println("Lado C: " + ladoC);
+        System.out.println("Área: " + area);
+        System.out.println("Perimetro: " + perimetro);
+    }
+}
+
+class Carro {
+    int anio; 
+    String marca; 
+    String color;
+    
+    public Carro() {}
+    public Carro(int anio, String marca, String color){
+        this.anio = anio;
+        this.marca = marca;
+        this.color = color;
+    }
+    public void avanzar(){ System.out.println("AVANZANDO..."); }
+    public void frenar(){ System.out.println("FRENAND..."); }
+    public void retroceder(){ System.out.println("RETROCEDIENDO..."); }
+}
+
+class Perro {
+    String color;
+    int edad;
+    String nombre; 
+    
+    public Perro() {}
+    public Perro(String color, int edad, String nombre){
+        this.color = color;
+        this.edad = edad;
+        this.nombre = nombre;
+    }
+    public void perroComer(){ System.out.println("Comiendo..."); }
+    public void perroLadrar(){ System.out.println("Ladrando WOF WOF"); }
+    public void perroCorrer(){ System.out.println("Corriendo..."); }
+}
+
+class Punto {
+    int x;
+    int y;
+    
+    public Punto() {}
+    public Punto(int x, int y){
+        this.x = x;
+        this.y = y;
+    }
+    public void imprimirPunto(){
+        System.out.println("(" + x + "," + y + ")");
+    }
+}
